@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLOZE | مخبز الدونات التفاعلي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f4a4c0;
+      --accent-color: #e91e63;
+      --text-color: #2b1820;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-color);
+      color: #ffffff;
+      overflow-x: hidden;
+      transition: background-color 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ===== Header ===== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 5%;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .logo-wrap img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+      transition: transform 0.3s ease;
+    }
+
+    .logo-wrap img:hover {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      opacity: 0.92;
+      transition: opacity 0.25s, transform 0.25s;
+    }
+
+    nav a:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .cart-btn {
+      background: #fff;
+      color: #e91e63;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .cart-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.18);
+    }
+
+    .cart-badge {
+      background: #e91e63;
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    /* ===== Section 1: Intro (Open The Box) ===== */
+    .intro-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      padding: 110px 7% 60px;
+      background: linear-gradient(135deg, #ff6b9d 0%, #ff8eb3 55%, #ff5e7e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-text {
+      flex: 1;
+      max-width: 500px;
+      z-index: 2;
+    }
+
+    .intro-text h1 {
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      text-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    }
+
+    .intro-text p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 28px;
+    }
+
+    .primary-btn {
+      background: #fff;
+      color: #e91e63;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 18px 34px rgba(0,0,0,0.22);
+    }
+
+    .intro-box-stage {
+      flex: 1.1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      min-height: 360px;
+      cursor: pointer;
+    }
+
+    .box-img {
+      width: min(100%, 480px);
+      position: absolute;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 36px rgba(0,0,0,0.25));
+      transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+    }
+
+    .box-img.open {
+      opacity: 0;
+      transform: scale(0.85) translateY(20px);
+      pointer-events: none;
+    }
+
+    .intro-box-stage.is-open .box-img.closed {
+      opacity: 0;
+      transform: scale(1.12) translateY(-40px) rotate(-4deg);
+      pointer-events: none;
+    }
+
+    .intro-box-stage.is-open .box-img.open {
+      opacity: 1;
+      transform: scale(1.02) translateY(0);
+    }
+
+    .box-img.closed {
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(1.5deg); }
+    }
+
+    /* ===== Section 2: Interactive Flavor Carousel ===== */
+    .showcase-section {
+      min-height: 100vh;
+      padding: 110px 7% 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-color);
+      transition: background-color 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flavor-info {
+      flex: 0.9;
+      max-width: 470px;
+      z-index: 10;
+    }
+
+    .flavor-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.24);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      backdrop-filter: blur(6px);
+    }
+
+    .flavor-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.14);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .flavor-desc {
+      font-size: 1.12rem;
+      line-height: 1.75;
+      margin-bottom: 24px;
+      opacity: 0.95;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .price-action-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .flavor-price {
+      font-size: 2rem;
+      font-weight: 900;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    .add-btn {
+      background: #fff;
+      color: var(--accent-color);
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.5s;
+    }
+
+    .add-btn:hover {
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .flavor-selector {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flavor-dot {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      border: 3px solid transparent;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s;
+    }
+
+    .flavor-dot:hover {
+      transform: translateY(-5px) scale(1.08);
+    }
+
+    .flavor-dot.active {
+      border-color: #fff;
+      transform: scale(1.16);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.22);
+    }
+
+    .flavor-dot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Stage with Parallax & Exploding Splash */
+    .donut-stage {
+      flex: 1.2;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 460px;
+      z-index: 5;
+      perspective: 1000px;
+    }
+
+    .splash-layer {
+      position: absolute;
+      width: min(100%, 540px);
+      height: min(100%, 540px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      transition: transform 0.25s ease-out;
+    }
+
+    .splash-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 28px rgba(0,0,0,0.18));
+      animation: splashFloat 6s ease-in-out infinite;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.45s ease;
+    }
+
+    .splash-img.burst {
+      animation: splashBurst 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashFloat {
+      0%, 100% { transform: scale(1) rotate(0deg) translateY(0); }
+      50% { transform: scale(1.06) rotate(4deg) translateY(-10px); }
+    }
+
+    @keyframes splashBurst {
+      0% { transform: scale(0.45) rotate(-18deg); opacity: 0; }
+      65% { transform: scale(1.18) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1.02) rotate(0deg); opacity: 1; }
+    }
+
+    .donut-interactive {
+      position: relative;
+      width: min(92vw, 410px);
+      height: min(92vw, 410px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 3;
+      user-select: none;
+      transition: transform 0.2s ease-out;
+    }
+
+    .donut-img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 36px rgba(0,0,0,0.28));
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .donut-img.whole {
+      animation: donutHoverFloat 4.5s ease-in-out infinite;
+    }
+
+    .donut-img.split {
+      opacity: 0;
+      transform: scale(0.75) rotate(-6deg);
+      pointer-events: none;
+    }
+
+    .donut-interactive.is-split .donut-img.whole {
+      opacity: 0;
+      transform: scale(1.15) rotate(8deg);
+      pointer-events: none;
+    }
+
+    .donut-interactive.is-split .donut-img.split {
+      opacity: 1;
+      transform: scale(1.12) rotate(0deg);
+    }
+
+    @keyframes donutHoverFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(2.5deg); }
+    }
+
+    .split-hint {
+      margin-top: 14px;
+      background: rgba(0,0,0,0.24);
+      color: #fff;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      backdrop-filter: blur(6px);
+      z-index: 6;
+      pointer-events: none;
+      animation: pulseHint 2.2s infinite;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    /* Floating Orbiting Particles */
+    .floating-chip {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      opacity: 0.55;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(0.5px);
+      animation: orbitDrift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbitDrift {
+      0% { transform: translate(0, 0) rotate(0deg) scale(0.9); }
+      100% { transform: translate(26px, -32px) rotate(24deg) scale(1.12); }
+    }
+
+    /* ===== Section 3: Build Your Box (Using box-open.png) ===== */
+    .box-builder-section {
+      padding: 96px 7%;
+      background: linear-gradient(135deg, #e91e63 0%, #c2185b 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .builder-visual {
+      flex: 1.1;
+      min-width: 300px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .custom-box-tray {
+      position: relative;
+      width: min(100%, 490px);
+      aspect-ratio: 4 / 3;
+      background: url("box-open.png?v=3") center / contain no-repeat;
+      border: none;
+      box-shadow: none;
+      padding: 0;
+      display: block;
+    }
+
+    .box-slot {
+      position: absolute;
+      width: 21%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    /* Positions of the 6 donuts inside the open box tray */
+    .box-slot:nth-child(1) { top: 44%; left: 24%; }
+    .box-slot:nth-child(2) { top: 44%; left: 41%; }
+    .box-slot:nth-child(3) { top: 44%; left: 58%; }
+    .box-slot:nth-child(4) { top: 61%; left: 31%; }
+    .box-slot:nth-child(5) { top: 61%; left: 48%; }
+    .box-slot:nth-child(6) { top: 61%; left: 65%; }
+
+    .box-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 12px rgba(0,0,0,0.28));
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.3) rotate(-18deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .builder-controls {
+      flex: 0.9;
+      min-width: 290px;
+      max-width: 460px;
+    }
+
+    .builder-controls h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .builder-controls p {
+      opacity: 0.92;
+      margin-bottom: 22px;
+      font-size: 1.05rem;
+    }
+
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .picker-item {
+      background: #fff;
+      border-radius: 18px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      color: #2b1820;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.14);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .picker-item:hover {
+      transform: translateY(-5px) scale(1.04);
+    }
+
+    .picker-item img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin-bottom: 4px;
+    }
+
+    .picker-item span {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .builder-summary {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .builder-count {
+      background: rgba(255,255,255,0.22);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .builder-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .clear-btn {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ===== Section 4: Full Menu ===== */
+    .menu-section {
+      padding: 90px 7%;
+      background: #fff5f8;
+      color: #2b1820;
+    }
+
+    .menu-section h2 {
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: #e91e63;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .menu-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(233, 30, 99, 0.08);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 38px rgba(233, 30, 99, 0.14);
+    }
+
+    .menu-card img {
+      width: 140px;
+      height: 140px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,0.14));
+      transition: transform 0.35s ease;
+    }
+
+    .menu-card:hover img {
+      transform: scale(1.08) rotate(4deg);
+    }
+
+    .menu-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .menu-card .price {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #e91e63;
+      margin-bottom: 14px;
+    }
+
+    .quick-add {
+      background: #e91e63;
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 16px rgba(233, 30, 99, 0.25);
+      transition: transform 0.25s ease;
+    }
+
+    .quick-add:hover {
+      transform: scale(1.12);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #e91e63;
+      color: #fff;
+      text-align: center;
+      padding: 40px 5% 24px;
+      overflow: hidden;
+    }
+
+    .footer-brand {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(4.5rem, 18vw, 13rem);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      opacity: 0.95;
+      user-select: none;
+    }
+
+    footer p {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      opacity: 0.85;
+    }
+
+    /* ===== Cart Drawer ===== */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100vh;
+      width: min(92vw, 370px);
+      background: #fff;
+      color: #2b1820;
+      z-index: 210;
+      transform: translateX(-105%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      box-shadow: 12px 0 36px rgba(0,0,0,0.2);
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f0e4e8;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff5f8;
+      padding: 10px 12px;
+      border-radius: 14px;
+      gap: 10px;
+    }
+
+    .cart-item img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .cart-footer {
+      border-top: 1px solid #f0e4e8;
+      padding-top: 16px;
+      margin-top: 12px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 50%;
+      transform: translate(50%, 100px);
+      background: #2b1820;
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      z-index: 300;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.25);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .toast.show {
+      transform: translate(50%, 0);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .intro-section,
+      .showcase-section,
+      .box-builder-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 100px;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .price-action-row,
+      .flavor-selector,
+      .builder-summary,
+      .builder-actions {
+        justify-content: center;
+      }
+
+      .donut-stage {
+        min-height: 360px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <a href="#intro" class="logo-wrap">
+      <img src="logo-gloze.png?v=3" alt="GLOZE Logo" />
+    </a>
+    <nav>
+      <a href="#flavors">جرّبها</a>
+      <a href="#builder">عبّي علبتك</a>
+      <a href="#menu">الدونات</a>
+    </nav>
+    <button class="cart-btn" id="openCartBtn">
+      <span>السلة</span>
+      <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- Section 1: Open The Box Intro -->
+  <section class="intro-section" id="intro">
+    <div class="intro-text">
+      <h1>ست حبات،<br>وعلبة وحدة.</h1>
+      <p>افتحها واختَر النكهة اللي تبدأ فيها يومك مع GLOZE.</p>
+      <button class="primary-btn" id="openBoxBtn">افتح العلبة</button>
+    </div>
+    <div class="intro-box-stage" id="boxStage" title="اضغط لفتح العلبة">
+      <img src="box-closed.png?v=3" alt="علبة دونات GLOZE مغلقة" class="box-img closed" />
+      <img src="box-open.png?v=3" alt="علبة دونات GLOZE مفتوحة" class="box-img open" />
+    </div>
+  </section>
+
+  <!-- Section 2: Interactive Flavor Carousel -->
+  <section class="showcase-section" id="flavors">
+    <!-- Decorative floating splash copies -->
+    <img src="pink-splash.png?v=3" class="floating-chip" id="chip1" style="top:14%; right:10%;" alt="">
+    <img src="pink-splash.png?v=3" class="floating-chip" id="chip2" style="bottom:14%; left:8%; animation-delay:-3s;" alt="">
+
+    <div class="flavor-info">
+      <span class="flavor-badge" id="flavorBadge">كلاسيك GLOZE</span>
+      <h2 class="flavor-title" id="flavorTitle">بينك سبرنكلز</h2>
+      <p class="flavor-desc" id="flavorDesc">دونات هشة مغطاة بطبقة غنية من جليز الفراولة الوردي مع رشة سبرنكلز ملونة تذوب بالفم.</p>
+      <div class="price-action-row">
+        <span class="flavor-price" id="flavorPrice">6 ر.س</span>
+        <button class="add-btn" id="addCurrentFlavorBtn">أضفها للسلة</button>
+      </div>
+      <div class="flavor-selector" id="flavorSelector"></div>
+    </div>
+
+    <div class="donut-stage" id="donutStage">
+      <div class="splash-layer" id="splashParallax">
+        <img src="pink-splash.png?v=3" alt="رذاذ النكهة" class="splash-img burst" id="splashImg" />
+      </div>
+      <div class="donut-interactive" id="donutInteractive">
+        <img src="pink-whole.png?v=3" alt="دونات كاملة" class="donut-img whole" id="donutWholeImg" />
+        <img src="pink-split.png?v=3" alt="دونات مقسومة نصين" class="donut-img split" id="donutSplitImg" />
+      </div>
+      <div class="split-hint" id="splitHint">اضغط أو المس الدونات عشان تنقسم نصين ✨</div>
+    </div>
+  </section>
+
+  <!-- Section 3: Build Your Box -->
+  <section class="box-builder-section" id="builder">
+    <div class="builder-visual">
+      <div class="custom-box-tray" id="boxTray">
+        <!-- 6 slots injected by JS over box-open.png -->
+      </div>
+    </div>
+    <div class="builder-controls">
+      <h2>عبّي علبتك</h2>
+      <p>نصف درزن دونات مشكّل على ذوقك — اختر 6 حبات (اضغط على أي حبة في العلبة لإزالتها).</p>
+      <div class="picker-grid" id="pickerGrid"></div>
+      <div class="builder-summary">
+        <span class="builder-count" id="boxCountText">0 من 6</span>
+      </div>
+      <div class="builder-actions">
+        <button class="primary-btn" id="orderBoxBtn" style="flex:1;">اطلب العلبة</button>
+        <button class="clear-btn" id="clearBoxBtn">تفريغ</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Full Menu (Donuts Only) -->
+  <section class="menu-section" id="menu">
+    <h2>قائمة الدونات</h2>
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">GLOZE</div>
+    <p>© 2026 GLOZE Bakery — كل دونات تنخبز بحب.</p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>سلتك 🍩</h3>
+      <button id="closeCartBtn" style="background:none;border:none;font-size:1.5rem;cursor:pointer;">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p style="text-align:center;opacity:0.6;margin-top:40px;">السلة فاضية حالياً</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <span id="cartTotal">0 ر.س</span>
+      </div>
+      <button class="primary-btn" id="checkoutBtn" style="width:100%;background:#e91e63;color:#fff;">إتمام الطلب</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">تمت الإضافة للسلة!</div>
+
+  <script>
+    const V = '?v=3';
+    const FLAVORS = [
+      {
+        id: 'pink',
+        name: 'بينك سبرنكلز',
+        badge: 'كلاسيك GLOZE',
+        desc: 'دونات هشة مغطاة بطبقة غنية من جليز الفراولة الوردي مع رشة سبرنكلز ملونة تذوب بالفم.',
+        price: 6,
+        bg: '#f48fb1',
+        accent: '#d81b60',
+        whole: 'pink-whole.png' + V,
+        split: 'pink-split.png' + V,
+        splash: 'pink-splash.png' + V
+      },
+      {
+        id: 'pistachio',
+        name: 'بستاشيو أوريو',
+        badge: 'الأكثر طلباً',
+        desc: 'كريمة الفستق الفاخرة مع قطع الأوريو المقرمشة وتغطية بستاشيو ناعمة بطعم يجنن.',
+        price: 10,
+        bg: '#7da84d',
+        accent: '#4a6b24',
+        whole: 'pistachio-whole.png' + V,
+        split: 'pistachio-split.png' + V,
+        splash: 'pistachio-splash.png' + V
+      },
+      {
+        id: 'blueberry',
+        name: 'بلوبيري',
+        badge: 'نكهة مميزة',
+        desc: 'جليز التوت الأزرق المنعش بحموضته اللطيفة وحبات التوت الطازجة داخل عجينة خفيفة.',
+        price: 8,
+        bg: '#7b68a6',
+        accent: '#4f3b78',
+        whole: 'blueberry-whole.png' + V,
+        split: 'blueberry-split.png' + V,
+        splash: 'blueberry-splash.png' + V
+      },
+      {
+        id: 'caramel',
+        name: 'كراميل بيكان',
+        badge: 'نكهة مميزة',
+        desc: 'صوص الكراميل المملح الدافئ مع حبات البيكان المحمصة لقرمشة مثالية مع كل قضمة.',
+        price: 8,
+        bg: '#c87f3e',
+        accent: '#8d4f1c',
+        whole: 'caramel-whole.png' + V,
+        split: 'caramel-split.png' + V,
+        splash: 'caramel-splash.png' + V
+      },
+      {
+        id: 'choco',
+        name: 'شوكو سبرنكلز',
+        badge: 'كلاسيك GLOZE',
+        desc: 'طبقة شوكولاتة غنية ولامعة مع رشة سبرنكلز فاخرة لعشاق الكاكاو الكلاسيكي.',
+        price: 6,
+        bg: '#5d3a2c',
+        accent: '#3e2318',
+        whole: 'choco-whole.png' + V,
+        split: 'choco-split.png' + V,
+        splash: 'choco-splash.png' + V
+      },
+      {
+        id: 'cherry',
+        name: 'تشيري كريم',
+        badge: 'نكهة مميزة',
+        desc: 'محشوة بكريمة الفانيليا الناعمة ومغطاة بصوص الكرز الأحمر الغني والمخملي.',
+        price: 8,
+        bg: '#b83244',
+        accent: '#801928',
+        whole: 'cherry-whole.png' + V,
+        split: 'cherry-split.png' + V,
+        splash: 'cherry-splash.png' + V
+      }
+    ];
+
+    let currentIndex = 0;
+    let customBox = [];
+    let cart = [];
+
+    // DOM Elements
+    const boxStage = document.getElementById('boxStage');
+    const openBoxBtn = document.getElementById('openBoxBtn');
+    const flavorsSection = document.getElementById('flavors');
+    const flavorBadge = document.getElementById('flavorBadge');
+    const flavorTitle = document.getElementById('flavorTitle');
+    const flavorDesc = document.getElementById('flavorDesc');
+    const flavorPrice = document.getElementById('flavorPrice');
+    const flavorSelector = document.getElementById('flavorSelector');
+    const donutWholeImg = document.getElementById('donutWholeImg');
+    const donutSplitImg = document.getElementById('donutSplitImg');
+    const splashImg = document.getElementById('splashImg');
+    const chip1 = document.getElementById('chip1');
+    const chip2 = document.getElementById('chip2');
+    const donutInteractive = document.getElementById('donutInteractive');
+    const splitHint = document.getElementById('splitHint');
+    const splashParallax = document.getElementById('splashParallax');
+    const donutStage = document.getElementById('donutStage');
+    const addCurrentFlavorBtn = document.getElementById('addCurrentFlavorBtn');
+
+    // Box Intro Interaction
+    function toggleBox() {
+      boxStage.classList.toggle('is-open');
+      openBoxBtn.textContent = boxStage.classList.contains('is-open') ? 'تصفّح النكهات ↓' : 'افتح العلبة';
+      if (boxStage.classList.contains('is-open')) {
+        setTimeout(() => {
+          document.getElementById('flavors').scrollIntoView({ behavior: 'smooth' });
+        }, 1100);
+      }
+    }
+    openBoxBtn.addEventListener('click', toggleBox);
+    boxStage.addEventListener('click', toggleBox);
+
+    // Initialize Flavor Selector Dots
+    FLAVORS.forEach((f, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'flavor-dot' + (idx === 0 ? ' active' : '');
+      btn.title = f.name;
+      btn.innerHTML = `<img src="${f.whole}" alt="${f.name}">`;
+      btn.addEventListener('click', () => selectFlavor(idx));
+      flavorSelector.appendChild(btn);
+    });
+
+    function selectFlavor(index) {
+      currentIndex = index;
+      const f = FLAVORS[index];
+
+      // Update Theme Colors
+      document.documentElement.style.setProperty('--bg-color', f.bg);
+      document.documentElement.style.setProperty('--accent-color', f.accent);
+      flavorsSection.style.backgroundColor = f.bg;
+
+      // Reset Split State
+      donutInteractive.classList.remove('is-split');
+      splitHint.textContent = 'اضغط أو المس الدونات عشان تنقسم نصين ✨';
+
+      // Update Active Dot
+      document.querySelectorAll('.flavor-dot').forEach((d, i) => {
+        d.classList.toggle('active', i === index);
+      });
+
+      // Animate Text Change
+      flavorTitle.style.opacity = '0';
+      flavorDesc.style.opacity = '0';
+      setTimeout(() => {
+        flavorBadge.textContent = f.badge;
+        flavorTitle.textContent = f.name;
+        flavorDesc.textContent = f.desc;
+        flavorPrice.textContent = `${f.price} ر.س`;
+        flavorTitle.style.opacity = '1';
+        flavorDesc.style.opacity = '1';
+      }, 180);
+
+      // Update Images cleanly for the selected flavor
+      donutWholeImg.src = f.whole;
+      donutSplitImg.src = f.split;
+      chip1.src = f.splash;
+      chip2.src = f.splash;
+
+      splashImg.classList.remove('burst');
+      void splashImg.offsetWidth; // Force reflow
+      splashImg.src = f.splash;
+      splashImg.classList.add('burst');
+    }
+
+    // Split Donut on Click/Touch
+    donutInteractive.addEventListener('click', () => {
+      const isSplit = donutInteractive.classList.toggle('is-split');
+      splitHint.textContent = isSplit
+        ? 'اضغط مرة ثانية لترجع قطعة واحدة 🍩'
+        : 'اضغط أو المس الدونات عشان تنقسم نصين ✨';
+      splashImg.classList.remove('burst');
+      void splashImg.offsetWidth;
+      splashImg.classList.add('burst');
+    });
+
+    // Subtle Parallax on Mouse Move
+    donutStage.addEventListener('mousemove', (e) => {
+      const rect = donutStage.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) / rect.width;
+      const y = (e.clientY - rect.top - rect.height / 2) / rect.height;
+      donutInteractive.style.transform = `translate(${x * 18}px, ${y * 18}px) rotateY(${x * 14}deg) rotateX(${-y * 14}deg)`;
+      splashParallax.style.transform = `translate(${-x * 28}px, ${-y * 28}px) scale(1.04)`;
+    });
+
+    donutStage.addEventListener('mouseleave', () => {
+      donutInteractive.style.transform = '';
+      splashParallax.style.transform = '';
+    });
+
+    addCurrentFlavorBtn.addEventListener('click', () => {
+      const f = FLAVORS[currentIndex];
+      addToCart({ name: f.name, price: f.price, img: f.whole });
+    });
+
+    // ===== Build Your Box Logic (No Fixed Price) =====
+    const boxTray = document.getElementById('boxTray');
+    const pickerGrid = document.getElementById('pickerGrid');
+    const boxCountText = document.getElementById('boxCountText');
+
+    function renderBoxTray() {
+      boxTray.innerHTML = '';
+      for (let i = 0; i < 6; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'box-slot';
+        if (customBox[i]) {
+          slot.innerHTML = `<img src="${customBox[i].whole}" alt="${customBox[i].name}" title="اضغط للإزالة">`;
+          slot.addEventListener('click', () => {
+            customBox.splice(i, 1);
+            renderBoxTray();
+          });
+        }
+        boxTray.appendChild(slot);
+      }
+      boxCountText.textContent = customBox.length === 6 ? 'علبتك جاهزة! (6 من 6)' : `${customBox.length} من 6`;
+    }
+
+    FLAVORS.forEach(f => {
+      const item = document.createElement('div');
+      item.className = 'picker-item';
+      item.innerHTML = `<img src="${f.whole}" alt="${f.name}"><span>${f.name}</span>`;
+      item.addEventListener('click', () => {
+        if (customBox.length >= 6) {
+          showToast('العلبة ممتلئة (6 حبات)! اضغط على أي حبة لإزالتها.');
+          return;
+        }
+        customBox.push(f);
+        renderBoxTray();
+      });
+      pickerGrid.appendChild(item);
+    });
+
+    document.getElementById('clearBoxBtn').addEventListener('click', () => {
+      customBox = [];
+      renderBoxTray();
+    });
+
+    document.getElementById('orderBoxBtn').addEventListener('click', () => {
+      if (customBox.length < 6) {
+        showToast(`اختر ${6 - customBox.length} حبات إضافية لتكتمل العلبة!`);
+        return;
+      }
+      const boxTotal = customBox.reduce((sum, donut) => sum + donut.price, 0);
+      const names = customBox.map(x => x.name).join('، ');
+      addToCart({
+        name: `علبة مشكّلة (${names})`,
+        price: boxTotal,
+        img: 'box-open.png' + V
+      });
+      customBox = [];
+      renderBoxTray();
+    });
+
+    renderBoxTray();
+
+    // ===== Full Menu Grid (Donuts Only — Half-Dozen Card Removed) =====
+    const menuGrid = document.getElementById('menuGrid');
+    FLAVORS.forEach(f => {
+      const card = document.createElement('div');
+      card.className = 'menu-card';
+      card.innerHTML = `
+        <img src="${f.whole}" alt="${f.name}">
+        <h3>${f.name}</h3>
+        <div class="price">${f.price} ر.س</div>
+        <button class="quick-add" title="أضف للسلة">+</button>
+      `;
+      card.querySelector('.quick-add').addEventListener('click', () => {
+        addToCart({ name: f.name, price: f.price, img: f.whole });
+      });
+      menuGrid.appendChild(card);
+    });
+
+    // ===== Cart Drawer Logic =====
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItemsEl = document.getElementById('cartItems');
+    const cartCountEl = document.getElementById('cartCount');
+    const cartTotalEl = document.getElementById('cartTotal');
+
+    function openCart() {
+      cartDrawer.classList.add('open');
+      cartOverlay.classList.add('open');
+    }
+    function closeCart() {
+      cartDrawer.classList.remove('open');
+      cartOverlay.classList.remove('open');
+    }
+
+    document.getElementById('openCartBtn').addEventListener('click', openCart);
+    document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    function addToCart(item) {
+      cart.push(item);
+      renderCart();
+      showToast(`تمت إضافة "${item.name}" للسلة 🍩`);
+    }
+
+    function renderCart() {
+      cartCountEl.textContent = cart.length;
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = '<p style="text-align:center;opacity:0.6;margin-top:40px;">السلة فاضية حالياً</p>';
+        cartTotalEl.textContent = '0 ر.س';
+        return;
+      }
+      cartItemsEl.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, i) => {
+        total += item.price;
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div style="flex:1;font-size:0.9rem;">
+            <div style="font-weight:800;">${item.name}</div>
+            <div style="color:#e91e63;font-weight:700;">${item.price} ر.س</div>
+          </div>
+          <button style="background:none;border:none;color:#999;cursor:pointer;font-size:1.1rem;" title="حذف">✕</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          cart.splice(i, 1);
+          renderCart();
+        });
+        cartItemsEl.appendChild(row);
+      });
+      cartTotalEl.textContent = `${total} ر.س`;
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if (cart.length === 0) {
+        showToast('أضف دونات للسلة أولاً!');
+        return;
+      }
+      showToast('تم استلام طلبك بنجاح! بالعافية عليك مقدماً 🎉');
+      cart = [];
+      renderCart();
+      closeCart();
+    });
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Initialize first flavor
+    selectFlavor(0);
+  </script>
+</body>
+</html>
